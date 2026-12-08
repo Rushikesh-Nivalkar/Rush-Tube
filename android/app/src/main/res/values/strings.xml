@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RushTube</string>
+    <string name="title_activity_main">RushTube</string>
+    <string name="package_name">com.rushtube.app</string>
+    <string name="custom_url_scheme">com.rushtube.app</string>
+</resources>

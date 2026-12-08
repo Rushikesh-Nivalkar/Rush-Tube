@@ -1,0 +1,27 @@
+node_modules/
+dist/
+*.zip
+.env.local
+.env.*.local
+CLAUDE.md
+
+# Android build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+android/.idea/
+android/capacitor-cordova-android-plugins/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+
+# Local release folders
+release-v*/
+releases/
+
+# Local research output
+research/

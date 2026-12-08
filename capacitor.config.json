@@ -1,0 +1,14 @@
+{
+  "appId": "com.rushtube.app",
+  "appName": "RushTube",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK"
+    }
+  }
+}

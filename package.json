@@ -1,0 +1,29 @@
+{
+  "name": "rush-tube",
+  "version": "1.0.0",
+  "description": "RushTube — ad-free YouTube for Android phones, with background play and picture-in-picture",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check:updater": "node scripts/check-updater.mjs",
+    "core:sync": "powershell -NoProfile -ExecutionPolicy Bypass -File ../rush-youtube-core/scripts/sync-to-app.ps1 -App .",
+    "core:check": "powershell -NoProfile -ExecutionPolicy Bypass -File ../rush-youtube-core/scripts/sync-to-app.ps1 -App . -Check"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.3.4",
+    "@capacitor/cli": "^8.3.4",
+    "@capacitor/core": "^8.3.4",
+    "qrcode.react": "^4.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "jsdom": "^31.0.0",
+    "vite": "^7.3.1",
+    "vitest": "^5.1.0"
+  }
+}
