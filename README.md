@@ -10,7 +10,7 @@
 
 > **RushTube is in development.** The first release isn't out yet; this page fills in as it lands. It's a personal project, not affiliated with YouTube or Google. See the [Legal Disclaimer](#legal-disclaimer).
 
-RushTube is the phone sibling of [Rush Flix](https://github.com/Rushikesh-Nivalkar/Rush-Flix) (the TV app). Both use the same YouTube engine, so a fix in one reaches the other.
+RushTube is the YouTube-only sibling of [Rush Flix](https://github.com/Rushikesh-Nivalkar/Rush-Flix), which brings movies, shows, Live TV and YouTube to Android TVs and phones. Both use the same YouTube engine, so a fix in one reaches the other.
 
 ---
 
