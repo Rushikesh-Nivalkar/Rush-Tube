@@ -63,6 +63,7 @@ Add more accounts the same way and switch between them from the same icon. Your 
 - **No downloads** or offline viewing.
 - **No casting** to a TV. On a TV, use Rush Flix.
 - **No posting:** no comments, uploads or live chat.
+- **Videos can be slow to start,** and may begin at a lower quality before they sharpen. From v1.0.1 they start sooner and at a higher quality; a quality setting (Auto / 1080p / 720p) is on the way.
 
 ---
 
@@ -72,6 +73,7 @@ Add more accounts the same way and switch between them from the same icon. Your 
 |---|---|
 | **"App not installed"** | Install the newer APK over the existing app; don't uninstall first. If it persists, open an [issue](https://github.com/Rushikesh-Nivalkar/Rush-Tube/issues). |
 | **Sign-in code expired** | Close the sign-in sheet and open it again for a fresh code. |
+| **Videos are slow to start or look blurry** | Update to v1.0.1 or newer (You → Check for updates): videos start sooner and at a higher quality. The first video after opening the app takes longest. A quality setting is coming. |
 | **A video won't play** | Try again later; some videos are region-locked, age-restricted or members-only. |
 
 Still stuck? Open an [issue](https://github.com/Rushikesh-Nivalkar/Rush-Tube/issues).
