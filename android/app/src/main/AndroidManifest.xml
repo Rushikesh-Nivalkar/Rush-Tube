@@ -28,12 +28,21 @@
         </activity>
 
         <!-- YouTube player (shared rush-youtube-core; YouTubeBridge.play). fullUser: portrait
-             with the details below the video, landscape = full screen (follows the phone). -->
+             with the details below the video, landscape = full screen (follows the phone).
+             Phone perks: picture-in-picture when you leave the app, and background play
+             (PlaybackService below). -->
         <activity
             android:name="com.rush.youtube.YouTubePlayerActivity"
             android:theme="@style/AppTheme.NoActionBar"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|navigation"
             android:screenOrientation="fullUser"
+            android:supportsPictureInPicture="true"
+            android:resizeableActivity="true"
+            android:exported="false" />
+
+        <service
+            android:name="com.rush.youtube.PlaybackService"
+            android:foregroundServiceType="mediaPlayback"
             android:exported="false" />
 
         <provider
@@ -53,4 +62,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- In-app updates: opens Android's installer for the downloaded APK -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Background play: keeps the video's sound going with the app closed / screen off,
+         with Play / Pause / Close in a notification -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>

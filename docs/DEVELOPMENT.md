@@ -38,15 +38,15 @@ Output: `android/app/build/outputs/apk/release/app-release.apk`
 
 The engine (SmartTube's, MIT), the native player and the JS bridge are shared with **Rush Flix** and live in the `rush-youtube-core` project next to this one. This repo holds a **synced copy**; never edit these files here:
 
-- `android/app/src/main/java/com/rush/youtube/` (`YouTubeBridge` → `window.RushYouTube`, `YouTubePlayerActivity`)
-- `android/app/libs/youtube/` (engine `.aar` files, `ENGINE.txt`, `LICENSE-SmartTube.txt`)
+- `android/app/src/main/java/com/rush/youtube/` (`YouTubeBridge` → `window.RushYouTube`, `YouTubePlayerActivity` on SmartTube's ExoPlayer 2.10 fork with SABR, `StreamCache`, `PlaybackService` for phone background play, SABR / DASH error policies)
+- `android/app/libs/youtube/` (engine and player `.aar` files, `ENGINE.txt`, `LICENSE-SmartTube.txt`, `LICENSE-ExoPlayer.txt`)
 - `android/app/youtube-core.gradle` (engine dependencies, OkHttp 3.12.13 pin, compressed native libs)
 - `src/youtube-core/youtube.js`
 - `youtube-core.lock` (core version + file hashes)
 
 To change them: edit `rush-youtube-core`, bump its `CORE_VERSION`, run `npm run core:sync` here **and** the same in Rush Flix, then test both. `npm run core:check` fails if this copy has drifted.
 
-RushTube's own parts: everything in `src/` except `src/youtube-core/`, `MainActivity` (`window.RushTubeApp`: exit, open links / the YouTube app), `ApkUpdaterPlugin` (`window.RushTubeUpdater`), the manifest (the player may rotate: `fullUser`) and the backup rules (the YouTube sign-in never leaves the phone).
+RushTube's own parts: everything in `src/` except `src/youtube-core/`, `MainActivity` (`window.RushTubeApp`: exit, open links / the YouTube app), `ApkUpdaterPlugin` (`window.RushTubeUpdater`), the manifest (the player may rotate: `fullUser`; picture-in-picture; the `PlaybackService` with `mediaPlayback` type, `FOREGROUND_SERVICE*`, `POST_NOTIFICATIONS`, `WAKE_LOCK`) and the backup rules (the YouTube sign-in never leaves the phone).
 
 ## Updates
 

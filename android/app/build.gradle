@@ -16,12 +16,13 @@ android {
         applicationId "com.rushtube.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.0.1"
+        versionCode 3
+        versionName "1.1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        // Test builds only: -PtestAbi=x86_64 packs one CPU type for the phone emulator.
+        // Test builds only: -PtestAbi=x86_64 (or a list, "x86_64,arm64-v8a" = emulator
+        // + real phone) packs just those CPU types for a small test APK.
         if (project.hasProperty('testAbi')) {
-            ndk { abiFilters project.property('testAbi') }
+            ndk { abiFilters(*project.property('testAbi').toString().split(',')) }
         }
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

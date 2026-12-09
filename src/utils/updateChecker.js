@@ -3,7 +3,7 @@
 // asset named exactly Rush-Tube_VX.Y.Z.apk, downloaded and installed in-app.
 
 export const APP_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.0.1";
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.1.0";
 
 // Must be api.github.com: it sends Access-Control-Allow-Origin: *.
 // (github.com/…/releases.atom sends no CORS header, so a WebView can't read it.)

@@ -8,7 +8,7 @@
 
 **Ad-free YouTube for your Android phone.** Your feed, Shorts, subscriptions and playlists, with no ads ever, sponsors skipped, and videos that pick up where you stopped.
 
-> **RushTube is in development.** The first release isn't out yet; this page fills in as it lands. It's a personal project, not affiliated with YouTube or Google. See the [Legal Disclaimer](#legal-disclaimer).
+> RushTube is a personal project, not affiliated with YouTube or Google. See the [Legal Disclaimer](#legal-disclaimer).
 
 RushTube is the YouTube-only sibling of [Rush Flix](https://github.com/Rushikesh-Nivalkar/Rush-Flix), which brings movies, shows, Live TV and YouTube to Android TVs and phones. Both use the same YouTube engine, so a fix in one reaches the other.
 
@@ -55,15 +55,21 @@ Add more accounts the same way and switch between them from the same icon. Your 
 - **Pick up where you left off:** videos resume where you stopped, and a cyan bar shows how much you've watched.
 - **Sponsors skipped automatically** ([SponsorBlock](https://sponsor.ajay.app/)), plus self-promotion and "like and subscribe" reminders.
 - **Captions** with the CC button; once on, they stay on for the next videos.
+- **Sharp and quick:** videos play in up to 1080p and usually start within a few seconds.
+- **The video's own language:** RushTube plays the original audio, not YouTube's dubbed or auto-dubbed versions.
+- **Watch page:** title, channel, views, date and description under the video in portrait; rotate the phone or tap the fullscreen button for full screen.
+- **Floating window (picture-in-picture):** press **Back** or the minimise button (top right) and the video shrinks into a small window over RushTube, so you can keep browsing. Going to your home screen or another app does the same. Tap the window to make it big again; swipe it away to stop.
+- **Background play:** the sound keeps going with the screen off or the phone locked, with **Play / Pause** and **Close** in the notification.
+- **Updates inside the app:** RushTube checks for new versions by itself (or **You → Check for updates**).
 
-**Coming next:** keep listening with the screen off or in another app (background play), picture-in-picture, a full watch page (description, related videos, comments, like and subscribe), playlists and search filters, and in-app updates.
+**Coming next:** related videos, comments, like and subscribe on the watch page, playlists and search filters, and a quality setting.
 
 ## What it can't do
 
 - **No downloads** or offline viewing.
 - **No casting** to a TV. On a TV, use Rush Flix.
 - **No posting:** no comments, uploads or live chat.
-- **Videos can be slow to start,** and may begin at a lower quality before they sharpen. From v1.0.1 they start sooner and at a higher quality; a quality setting (Auto / 1080p / 720p) is on the way.
+- **No quality menu yet:** the player picks the best quality your connection can keep up with (up to 1080p).
 
 ---
 
@@ -73,7 +79,11 @@ Add more accounts the same way and switch between them from the same icon. Your 
 |---|---|
 | **"App not installed"** | Install the newer APK over the existing app; don't uninstall first. If it persists, open an [issue](https://github.com/Rushikesh-Nivalkar/Rush-Tube/issues). |
 | **Sign-in code expired** | Close the sign-in sheet and open it again for a fresh code. |
-| **Videos are slow to start or look blurry** | Update to v1.0.1 or newer (You → Check for updates): videos start sooner and at a higher quality. The first video after opening the app takes longest. A quality setting is coming. |
+| **Videos are slow to start or look blurry** | Update to v1.1.0 or newer (You → Check for updates): it uses a new player that starts in a few seconds and plays in up to 1080p. |
+| **A video plays in the wrong language** | Update to v1.1.0 or newer: it plays the video's original audio instead of a dubbed version. |
+| **The sound stops when the phone locks** | Update to v1.1.0 or newer. If it still stops, set RushTube's battery use to **No restrictions** / **Unrestricted** in the phone's Settings → Apps → RushTube → Battery (Xiaomi, Redmi, Poco, Samsung and OnePlus phones are strict about this). |
+| **No floating window** | Check Settings → Apps → RushTube → **Picture-in-picture** is allowed. Shorts don't float. |
+| **No Play / Pause notification** | Allow RushTube's notifications (Settings → Apps → RushTube → Notifications). The sound plays in the background either way. |
 | **A video won't play** | Try again later; some videos are region-locked, age-restricted or members-only. |
 
 Still stuck? Open an [issue](https://github.com/Rushikesh-Nivalkar/Rush-Tube/issues).
@@ -103,4 +113,5 @@ The author provides this code for educational purposes. **Use at your own risk.*
 ## Acknowledgements
 
 - [SmartTube](https://github.com/yuliskov/SmartTube) (MIT, © yuliskov): inspiration for RushTube, whose YouTube engine is built on SmartTube's open-source engine (licence: [android/app/libs/youtube/LICENSE-SmartTube.txt](android/app/libs/youtube/LICENSE-SmartTube.txt))
+- [ExoPlayer](https://github.com/google/ExoPlayer) (Apache 2.0, © Google): the video player, in [SmartTube's version](https://github.com/yuliskov/SmartTube/tree/master/exoplayer-amzn-2.10.6) with YouTube's SABR streaming (licence: [android/app/libs/youtube/LICENSE-ExoPlayer.txt](android/app/libs/youtube/LICENSE-ExoPlayer.txt))
 - [SponsorBlock](https://sponsor.ajay.app/): community-marked sponsor segments, skipped automatically
