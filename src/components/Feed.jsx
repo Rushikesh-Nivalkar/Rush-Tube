@@ -66,7 +66,7 @@ export default function Feed({ blocks, showTitles, onPlay, onPlayShorts, onOpenC
           );
         }
         return (
-          <section key={key} aria-label={b.title || "Videos"} className="feed">
+          <section key={key} aria-label={b.title || "Videos"} className="feed feed--videos">
             {showTitles && b.title ? <h2 className="row-title">{b.title}</h2> : null}
             {b.items.map((v, i) => <VideoCard key={`${v.videoId}_${i}`} v={v} onPlay={onPlay} />)}
           </section>
@@ -87,8 +87,8 @@ export function ShortsGrid({ items, onPlayShorts }) {
 
 export function FeedPlaceholder() {
   return (
-    <div className="feed" aria-busy="true" aria-label="Loading">
-      {[0, 1, 2].map((i) => (
+    <div className="feed feed--videos" aria-busy="true" aria-label="Loading">
+      {[0, 1, 2, 3, 4, 5].map((i) => (
         <div key={i} className="ph-card">
           <div className="thumb" />
           <div style={{ padding: "2px 16px" }}>

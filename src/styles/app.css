@@ -40,6 +40,8 @@
      env() covers a browser. */
   --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
 
   --bar-h: 56px;
   --nav-h: 60px;
@@ -263,6 +265,28 @@ img { display: block; max-width: 100%; }
 .account-email { font-size: 13px; color: var(--text-3); }
 .account-tick { margin-left: auto; color: var(--accent); }
 .account-tick svg { width: 22px; height: 22px; }
+
+/* ── Wide screens: phone on its side, tablets ─────────────────
+   The app follows the phone's rotation (manifest: fullUser). Side insets keep content
+   clear of a notch; videos flow into a grid instead of one huge card per row. */
+.app { padding-left: var(--safe-left); padding-right: var(--safe-right); }
+.topbar { padding-left: calc(var(--safe-left) + var(--gutter)); padding-right: calc(var(--safe-right) + 8px); }
+
+@media (min-width: 600px) {
+  .feed--videos {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px 16px; padding: 0 var(--gutter) 12px;
+  }
+  .feed--videos > .row-title { grid-column: 1 / -1; margin: 4px 0 -8px; }
+  .feed--videos .thumb { border-radius: var(--r-m); }
+  .feed--videos .meta { padding: 10px 0 0; }
+  .feed--videos .ph-card > div:last-child { padding: 2px 0 !important; }
+
+  .shorts-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+
+  .sheet { left: 50%; right: auto; width: min(560px, 100%); transform: translateX(-50%); }
+  @keyframes sheet-in { from { transform: translate(-50%, 24px); opacity: 0; } }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

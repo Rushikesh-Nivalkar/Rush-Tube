@@ -19,7 +19,7 @@ RushTube is the YouTube-only sibling of [Rush Flix](https://github.com/Rushikesh
 | Device | Supported |
 |---|---|
 | Android phones (Android 7.0 or newer) | ✅ |
-| Android tablets | ✅ (phone layout) |
+| Android tablets | ✅ (turns with the screen; videos in a grid) |
 | Android TV / Google TV | Use [Rush Flix](https://github.com/Rushikesh-Nivalkar/Rush-Flix): it has YouTube built in |
 | iPhone, iPad | ❌ Not supported |
 
@@ -60,6 +60,7 @@ Add more accounts the same way and switch between them from the same icon. Your 
 - **Watch page:** title, channel, views, date and description under the video in portrait; rotate the phone or tap the fullscreen button for full screen.
 - **Floating window (picture-in-picture):** press **Back** or the minimise button (top right) and the video shrinks into a small window over RushTube, so you can keep browsing. Going to your home screen or another app does the same. Tap the window to make it big again; swipe it away to stop.
 - **Background play:** the sound keeps going with the screen off or the phone locked, with **Play / Pause** and **Close** in the notification.
+- **Turns with your screen:** hold the phone or tablet sideways and RushTube turns too, with videos laid out side by side. It follows your phone's auto-rotate setting.
 - **Updates inside the app:** RushTube checks for new versions by itself (or **You → Check for updates**).
 
 **Coming next:** related videos, comments, like and subscribe on the watch page, playlists and search filters, and a quality setting.
@@ -84,6 +85,7 @@ Add more accounts the same way and switch between them from the same icon. Your 
 | **The sound stops when the phone locks** | Update to v1.1.0 or newer. If it still stops, set RushTube's battery use to **No restrictions** / **Unrestricted** in the phone's Settings → Apps → RushTube → Battery (Xiaomi, Redmi, Poco, Samsung and OnePlus phones are strict about this). |
 | **No floating window** | Check Settings → Apps → RushTube → **Picture-in-picture** is allowed. Shorts don't float. |
 | **No Play / Pause notification** | Allow RushTube's notifications (Settings → Apps → RushTube → Notifications). The sound plays in the background either way. |
+| **RushTube stays upright when I turn the phone** | Update to v1.1.1 or newer, and turn on **Auto-rotate** in the phone's quick settings. |
 | **A video won't play** | Try again later; some videos are region-locked, age-restricted or members-only. |
 
 Still stuck? Open an [issue](https://github.com/Rushikesh-Nivalkar/Rush-Tube/issues).
