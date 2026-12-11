@@ -9,7 +9,7 @@ import Feed, { FeedPlaceholder, ShortsGrid } from "./components/Feed";
 import YouPage from "./components/YouPage";
 import UpdateSheet from "./components/UpdateSheet";
 import { APP_VERSION, checkForUpdates, rememberUpdate, startupUpdateCheck } from "./utils/updateChecker";
-import { SignInSheet, AccountSheet, Avatar } from "./components/Sheets";
+import { SignInSheet, AccountSheet, FeedbackSheet, Avatar } from "./components/Sheets";
 import { SearchIcon, BackIcon, CloseIcon, UserIcon, HomeIcon, ShortsIcon } from "./components/Icons";
 
 export default function App() {
@@ -177,6 +177,7 @@ export default function App() {
               ) : (
                 <button className="btn btn--quiet press" onClick={checkNow}>Check for updates</button>
               )}
+              <button className="btn btn--quiet press" onClick={() => setSheet("feedback")}>Send feedback</button>
             </div>
           </>
         ) : view === "list" ? (
@@ -227,6 +228,7 @@ export default function App() {
 
       {sheet === "signin" && <SignInSheet onClose={() => setSheet(null)} onSigned={onSigned} />}
       {sheet === "update" && update && <UpdateSheet info={update} onClose={() => setSheet(null)} />}
+      {sheet === "feedback" && <FeedbackSheet version={APP_VERSION} onClose={() => setSheet(null)} />}
       {sheet === "account" && (
         <AccountSheet account={account} onClose={() => setSheet(null)} onSwitch={onSwitch}
           onAdd={() => setSheet("signin")} onSignOut={onSignOut} />

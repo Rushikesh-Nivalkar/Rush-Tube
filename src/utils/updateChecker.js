@@ -3,7 +3,7 @@
 // asset named exactly Rush-Tube_VX.Y.Z.apk, downloaded and installed in-app.
 
 export const APP_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.1.1";
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.2.0";
 
 // Must be api.github.com: it sends Access-Control-Allow-Origin: *.
 // (github.com/…/releases.atom sends no CORS header, so a WebView can't read it.)
@@ -61,6 +61,11 @@ async function requestWeb() {
   }
 }
 
+
+// Download links the updater accepts: this app's own GitHub release files only.
+const OWN_RELEASE = /^https:\/\/github\.com\/Rushikesh-Nivalkar\/Rush-Tube\/releases\/download\/[^/?#]+\/[^/?#]+\.apk$/;
+export const isOwnReleaseUrl = (url) => typeof url === "string" && OWN_RELEASE.test(url);
+
 /**
  * Fetch the latest GitHub release. Returns { latest, apkUrl, releaseNotes }.
  * Throws a human-readable Error on any failure. Rate limit: 60 requests/hour
@@ -89,10 +94,13 @@ export async function fetchLatestRelease() {
   const findAsset = (name) => (data.assets || []).find(
     (a) => a.name?.toLowerCase() === name.toLowerCase()
   )?.browser_download_url ?? null;
+  // The app only downloads our own GitHub release files (the Android updater checks
+  // the same, then the APK's signature).
+  const apk = findAsset(`Rush-Tube_V${latestClean}.apk`);
 
   return {
     latest,
-    apkUrl: findAsset(`Rush-Tube_V${latestClean}.apk`),
+    apkUrl: isOwnReleaseUrl(apk) ? apk : null,
     releaseNotes: (data.body || "").trim(),
   };
 }

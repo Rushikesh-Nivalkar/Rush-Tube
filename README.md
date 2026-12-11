@@ -58,10 +58,12 @@ Add more accounts the same way and switch between them from the same icon. Your 
 - **Sharp and quick:** videos play in up to 1080p and usually start within a few seconds.
 - **The video's own language:** RushTube plays the original audio, not YouTube's dubbed or auto-dubbed versions.
 - **Watch page:** title, channel, views, date and description under the video in portrait; rotate the phone or tap the fullscreen button for full screen.
+- **Double-tap to skip:** double-tap the right side of the video to jump 10 s forward, the left side to go 10 s back; keep tapping to skip more.
 - **Floating window (picture-in-picture):** press **Back** or the minimise button (top right) and the video shrinks into a small window over RushTube, so you can keep browsing. Going to your home screen or another app does the same. Tap the window to make it big again; swipe it away to stop.
 - **Background play:** the sound keeps going with the screen off or the phone locked, with **Play / Pause** and **Close** in the notification.
 - **Turns with your screen:** hold the phone or tablet sideways and RushTube turns too, with videos laid out side by side. It follows your phone's auto-rotate setting.
 - **Updates inside the app:** RushTube checks for new versions by itself (or **You → Check for updates**).
+- **Send feedback** from the **You** page: tell us what's broken or what you'd like, no account needed.
 
 **Coming next:** related videos, comments, like and subscribe on the watch page, playlists and search filters, and a quality setting.
 
@@ -80,15 +82,14 @@ Add more accounts the same way and switch between them from the same icon. Your 
 |---|---|
 | **"App not installed"** | Install the newer APK over the existing app; don't uninstall first. If it persists, open an [issue](https://github.com/Rushikesh-Nivalkar/Rush-Tube/issues). |
 | **Sign-in code expired** | Close the sign-in sheet and open it again for a fresh code. |
-| **Videos are slow to start or look blurry** | Update to v1.1.0 or newer (You → Check for updates): it uses a new player that starts in a few seconds and plays in up to 1080p. |
-| **A video plays in the wrong language** | Update to v1.1.0 or newer: it plays the video's original audio instead of a dubbed version. |
-| **The sound stops when the phone locks** | Update to v1.1.0 or newer. If it still stops, set RushTube's battery use to **No restrictions** / **Unrestricted** in the phone's Settings → Apps → RushTube → Battery (Xiaomi, Redmi, Poco, Samsung and OnePlus phones are strict about this). |
+| **Videos are slow to start, blurry or in the wrong language** | Update RushTube (You → Check for updates). |
+| **The sound stops when the phone locks** | Set RushTube's battery use to **Unrestricted** (Settings → Apps → RushTube → Battery). Xiaomi, Redmi, Poco, Samsung and OnePlus phones are strict about this. |
 | **No floating window** | Check Settings → Apps → RushTube → **Picture-in-picture** is allowed. Shorts don't float. |
 | **No Play / Pause notification** | Allow RushTube's notifications (Settings → Apps → RushTube → Notifications). The sound plays in the background either way. |
-| **RushTube stays upright when I turn the phone** | Update to v1.1.1 or newer, and turn on **Auto-rotate** in the phone's quick settings. |
+| **RushTube stays upright when I turn the phone** | Turn on **Auto-rotate** in the phone's quick settings. |
 | **A video won't play** | Try again later; some videos are region-locked, age-restricted or members-only. |
 
-Still stuck? Open an [issue](https://github.com/Rushikesh-Nivalkar/Rush-Tube/issues).
+Still stuck? Use **Send feedback** on the You page, or open an [issue](https://github.com/Rushikesh-Nivalkar/Rush-Tube/issues).
 
 ---
 

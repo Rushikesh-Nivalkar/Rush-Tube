@@ -5,6 +5,7 @@ import { ytSignIn } from "../youtube-core/youtube";
 import { openInYouTube } from "../utils/native";
 import { initialOf } from "../utils/feed";
 import { CheckIcon } from "./Icons";
+import { sendFeedback, FEEDBACK_TYPES, FEEDBACK_MAX } from "../utils/feedback";
 
 export function Sheet({ label, onClose, children }) {
   return createPortal(
@@ -76,6 +77,58 @@ export function SignInSheet({ onClose, onSigned }) {
           <p style={{ marginTop: 16, fontSize: 13 }}>RushTube waits here and signs you in as soon as you finish.</p>
         </>
       )}
+    </Sheet>
+  );
+}
+
+// "Send feedback": what kind + a message → a GitHub issue on Rush-Tube (via the relay).
+export function FeedbackSheet({ version, onClose }) {
+  const [type, setType] = useState("bug");
+  const [text, setText] = useState("");
+  const [state, setState] = useState({ status: "idle" }); // idle | sending | sent | error
+
+  const send = async () => {
+    if (!text.trim() || state.status === "sending") return;
+    setState({ status: "sending" });
+    try {
+      await sendFeedback({ type, text, version });
+      setState({ status: "sent" });
+    } catch (e) {
+      setState({ status: "error", message: e.message });
+    }
+  };
+
+  if (state.status === "sent") {
+    return (
+      <Sheet label="Feedback sent" onClose={onClose}>
+        <h2>Thanks!</h2>
+        <p>Your feedback was sent.</p>
+        <div className="sheet-actions"><button className="btn btn--solid btn--wide press" onClick={onClose}>Done</button></div>
+      </Sheet>
+    );
+  }
+
+  return (
+    <Sheet label="Send feedback" onClose={onClose}>
+      <h2>Send feedback</h2>
+      <p>Tell us what went wrong or what you'd like. No account needed.</p>
+      <div className="fb-types" role="radiogroup" aria-label="Kind of feedback">
+        {FEEDBACK_TYPES.map((t) => (
+          <button key={t.value} className="chip press" role="radio" aria-checked={type === t.value}
+            aria-pressed={type === t.value} onClick={() => setType(t.value)}>{t.label}</button>
+        ))}
+      </div>
+      <textarea className="fb-text" rows={5} maxLength={FEEDBACK_MAX} value={text}
+        placeholder="Describe it here…" aria-label="Your feedback"
+        onChange={(e) => { setText(e.target.value); if (state.status === "error") setState({ status: "idle" }); }} />
+      <div className="fb-count">{text.length}/{FEEDBACK_MAX}</div>
+      {state.status === "error" ? <p className="fb-error" role="alert">{state.message}</p> : null}
+      <div className="sheet-actions">
+        <button className="btn btn--solid btn--wide press" disabled={!text.trim() || state.status === "sending"} onClick={send}>
+          {state.status === "sending" ? "Sending…" : "Send"}
+        </button>
+        <button className="btn btn--quiet btn--wide press" onClick={onClose}>Cancel</button>
+      </div>
     </Sheet>
   );
 }
